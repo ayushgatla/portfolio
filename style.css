@@ -13,7 +13,7 @@ body {
 }
 
 section {
-  background-color: #ffffff;
+  background-color: transparent;
 }
 
 .intro_text {
@@ -200,14 +200,6 @@ section {
 
 /* Dark Mode Styles */
 
-html.dark #talk {
-  background-color: #000000;
-}
-
-html.dark #home {
-  background-color: #000000;
-}
-
 html.dark {
   background-color: #1a1a1a;
   color: #ffffff;
@@ -262,7 +254,7 @@ html.dark .liquid-cursor {
 }
 
 html.dark section {
-  background-color: #000000;
+  background-color: transparent;
   color: #ffffff;
   min-height: auto;
 }

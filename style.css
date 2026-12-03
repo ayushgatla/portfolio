@@ -2,6 +2,18 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body {
+  background-color: #ffffff;
+  color: #000000;
+  overflow-x: clip;
+}
+
+section {
+  background-color: #ffffff;
 }
 
 .intro_text {
@@ -83,11 +95,11 @@ html {
   height: 100%;
   position: relative;
   margin: auto;
+  overflow: clip;
 }
 
 .solar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.5) transparent;
+  overflow: clip;
 }
 
 .orbit {
@@ -148,23 +160,11 @@ html {
   display: grid;
   place-items: center;
   cursor: pointer;
-  animation: app linear;
-  animation-timeline: view();
-  animation-range: entry 0 cover 40%;
+  transition: transform 0.2s ease-out;
 }
 
 .planet:hover {
-  width: 100px;
-  height: 100px;
-  background: black;
-  border: 2px solid white;
-  border-radius: 50%;
-  position: absolute;
-  top: -25px;
-  left: 50%;
   transform: translateX(-50%) scale(1.4);
-  display: grid;
-  place-items: center;
 }
 
 @keyframes spin {
@@ -199,9 +199,6 @@ html {
 }
 
 /* Dark Mode Styles */
-#moon {
-  transition: transform 0.1s linear;
-}
 
 html.dark #talk {
   background-color: #000000;
@@ -275,7 +272,7 @@ html.dark #Skills {
 }
 
 html.dark #Skills > div {
-  height: 1300px !important;
+  height: 1400px !important;
 }
 
 html.dark .solar-system {
@@ -283,4 +280,5 @@ html.dark .solar-system {
   height: 100%;
   position: relative;
   margin: auto;
+  overflow: clip;
 }

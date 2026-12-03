@@ -96,9 +96,9 @@
                 <img id="video2" class="h-[500px] w-[500px] max-sm:w-full max-sm:h-auto autoplay  "
                     src="videos/white.gif"></img>
             </div>
-            <img id="moon" src="bgs/moonkight.png" style="z-index: 2;"
-                class="absolute w-[clamp(1000px,1000px,1100px)] h-auto " alt="">
-            <div class="w-full h-[80px] flex justify-center items-center  absolute top-0 left-0" style="z-index: 1;">
+            <canvas id="hero-field" aria-hidden="true"
+                class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 2;"></canvas>
+            <div class="w-full h-[80px] flex justify-center items-center  absolute top-0 left-0" style="z-index: 4;">
                 <div class="w-[120px] flex h-[50px] border border-2 rounded-xl ">
                     <div id="box1" class="w-1/2 h-full rounded-xl bg-black flex justify-center items-center">
                         <button id="wsun">
@@ -184,12 +184,12 @@
     <section id="Skills" class="h-auto w-full max-sm:mt-12 ">
         <div class="w-full h-[1600px] flex justify-center items-center relative solar ">
 
-            <div class="solar-system h-full w-full  overflow-x-hidden">
+            <div class="solar-system h-full w-full">
                 <div class="orbit  border border-2">
-                    <div class="planet hover:w-[100px] hover:h-[100px] text-white text-sm">Skills</div>
+                    <div class="planet text-white text-sm">Skills</div>
                 </div>
                 <div class="orbit orbit-1  border border-2 ">
-                    <div class="planet hover:w-[100px] hover:h-[100px] text-white text-sm">Web Dev</div>
+                    <div class="planet text-white text-sm">Web Dev</div>
                 </div>
                 <div class="orbit orbit-2 text-white">
                     <div class="planet text-sm">LINUX</div>
@@ -228,11 +228,11 @@
                 <div class="flex max-md:flex-col h-auto">
 
                     <div
-                        class="w-[clamp(350px,50vw,500px)] block  h-[320px] max-md:h-auto bg-white  border rounded-lg shadow-lg mr-auto ml-6 max-lg:w-[90%] max-lg:mr-0  p-4 divs">
+                        class="w-[clamp(350px,50vw,500px)] block min-h-[320px] h-auto bg-white  border rounded-lg shadow-lg mr-auto ml-6 max-lg:w-[90%] max-lg:mr-0  p-4 divs">
                         <div class="flex">
                             <div style="border-radius: 50%;"
-                                class="w-[80px] h-[80px] overflow-hidden bg-black flex justify-center items-center">
-                                <img src="icons/syncoes.jpg" alt="" class="w-[clamp(80px,5vw,100px)] h-auto">
+                                class="w-[80px] h-[80px] shrink-0 overflow-hidden bg-black flex justify-center items-center">
+                                <img src="icons/syncoes.jpg" alt="Syncoes logo" class="w-[clamp(80px,5vw,100px)] h-auto">
                             </div>
                             <div class="ml-4 w-[70%]">
                                 <h1 class="text-[clamp(1rem,2vw,1.5rem)] font-bold ">Syncoes inc.</h1>
@@ -269,14 +269,18 @@
                             </div>
 
                         </div>
-                        <div
-                            class="ml-4 w-[120px]  mb-4 h-[50px] overflow-hidden flex rounded-xl bg-black justify-center items-center">
+                        <div class="ml-4 mb-2 flex items-center gap-3">
                             <a href="https://github.com/ayushgatla/lecture-block" target="_blank"
-                                class="overflow-hidden flex rounded-xl bg-black justify-center items-center">
-                                <img class="absolute" src="icons/github.png" class="rounded-xl "
-                                    style="width: 100px; height: 40px;" alt="">
+                                rel="noopener noreferrer"
+                                class="w-[120px] h-[50px] overflow-hidden flex rounded-xl bg-black justify-center items-center hover:opacity-85 transition-opacity">
+                                <img src="icons/github.png" class="rounded-xl"
+                                    style="width: 100px; height: 40px;" alt="GitHub">
                             </a>
-
+                            <a href="https://syncoes.in" target="_blank" rel="noopener noreferrer"
+                                class="h-[50px] px-5 flex items-center justify-center gap-2 rounded-xl bg-black text-white text-sm font-['Media Sans SemiCondensed'] tracking-wide hover:opacity-85 transition-opacity">
+                                <span>Visit</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
                         </div>
                     </div>
                     <div
@@ -285,7 +289,7 @@
 
                             <div class="w-[100px] max-md:w-[70px] h-[70px] overflow-hidden bg-black flex justify-center items-center"
                                 style="border-radius: 50%;">
-                                <img src="icons/p.png" alt="">
+                                <img src="icons/p.png" alt="Portfolio logo">
 
                             </div>
                             <div>
@@ -324,10 +328,10 @@
                         </div>
                         <div
                             class="ml-4 w-[120px] mt-4 h-[50px] overflow-hidden flex rounded-xl bg-black justify-center items-center">
-                            <a href="https://github.com/ayushgatla/QuizzAi" target="_blank"
-                                class="overflow-hidden flex rounded-xl bg-black justify-center items-center">
-                                <img class="" src="icons/github.png" class="rounded-xl "
-                                    style="width: 100px; height: 40px;" alt="">
+                            <a href="https://github.com/ayushgatla/QuizzAi" target="_blank" rel="noopener noreferrer"
+                                class="overflow-hidden flex rounded-xl bg-black justify-center items-center hover:opacity-85 transition-opacity">
+                                <img src="icons/github.png" class="rounded-xl"
+                                    style="width: 100px; height: 40px;" alt="GitHub">
                             </a>
 
                         </div>
@@ -335,16 +339,55 @@
                 </div>
                 <div class="flex h-auto  max-md:flex-col-reverse ">
                     <div
-                        class="w-[350px] block h-[380px] bg-white   border rounded-lg shadow-lg  ml-6 max-lg:w-[90%] max-lg:mr-0 justify-center items-center p-4 divs">
-                        <div class="w-full h-full flex justify-center items-center ">
-                            <h1 class="text-3xl font-bold mine">Coming Soon</h1>
+                        class="w-[350px] block min-h-[380px] h-auto bg-white border rounded-lg shadow-lg ml-6 max-lg:w-[90%] max-lg:mr-0 justify-center items-center p-4 divs">
+                        <div class="flex gap-3 items-start">
+                            <div style="border-radius: 50%;"
+                                class="w-[80px] h-[80px] shrink-0 overflow-hidden bg-[#0D0D0D] flex justify-center items-center">
+                                <img src="icons/blasync_icon.svg" alt="Blasync logo" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold">Blasync</h1>
+                                <p class="font-thin text-[clamp(0.6rem,1.5vw,0.95rem)] mt-1">A video review and feedback
+                                    platform that turns Google Drive videos into client review pages with frame-accurate
+                                    timeline comments, version control, and approvals.</p>
+                            </div>
                         </div>
-
+                        <div class="mt-6">
+                            <p class="ml-auto font-thin w-[97%] text-[clamp(0.8rem,1.5vw,1rem)] p-2 text-left">This
+                                website was made using <span style="font-style: italic;"
+                                    class="font-medium">React, Tailwind Css, Javascript, Supabase, Cloudflare</span></p>
+                        </div>
+                        <div class="w-full flex flex-wrap gap-2 h-auto px-4 py-2 max-sm:px-0">
+                            <div class="px-3 justify-center flex items-center h-[25px] bg-black rounded-2xl">
+                                <h1 class="text-white text-xs font-['Media Sans SemiCondensed']">React</h1>
+                            </div>
+                            <div class="w-[100px] justify-center flex items-center h-[25px] bg-black rounded-2xl">
+                                <h1 class="text-white text-xs font-['Media Sans SemiCondensed']">Tailwind Css</h1>
+                            </div>
+                            <div class="w-[100px] justify-center flex items-center h-[25px] bg-black rounded-2xl">
+                                <h1 class="text-white text-xs font-['Media Sans SemiCondensed']">Javascript</h1>
+                            </div>
+                        </div>
+                        <div class="w-full flex flex-wrap gap-2 h-auto px-4 max-sm:px-0">
+                            <div class="w-[90px] justify-center flex items-center h-[25px] bg-black rounded-2xl">
+                                <h1 class="text-white text-xs font-['Media Sans SemiCondensed']">Supabase</h1>
+                            </div>
+                            <div class="w-[95px] justify-center flex items-center h-[25px] bg-black rounded-2xl">
+                                <h1 class="text-white text-xs font-['Media Sans SemiCondensed']">Cloudflare</h1>
+                            </div>
+                        </div>
+                        <div class="ml-4 mt-4 flex items-center gap-3">
+                            <a href="https://blasync.in" target="_blank" rel="noopener noreferrer"
+                                class="h-[50px] px-6 flex items-center justify-center gap-2 rounded-xl bg-black text-white text-sm font-['Media Sans SemiCondensed'] tracking-wide hover:opacity-85 transition-opacity">
+                                <span>Visit</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
                     </div>
                     <div
-                        class="w-[clamp(350px,50vw,500px)] block h-auto h-auto bg-white  border rounded-lg shadow-lg mr-auto ml-2 max-md:mr-0 max-md:ml-6 max-lg:w-[90%] max-lg:mr-0 justify-center items-center p-4 divs">
+                        class="w-[clamp(350px,50vw,500px)] block h-auto bg-white  border rounded-lg shadow-lg mr-auto ml-2 max-md:mr-0 max-md:ml-6 max-lg:w-[90%] max-lg:mr-0 justify-center items-center p-4 divs">
                         <div class="flex gap-2 ">
-                            <img src="icons/QuizzAI.png" class="w-[100px] rounded-[50%] h-[100px]" alt="">
+                            <img src="icons/QuizzAI.png" class="w-[100px] rounded-[50%] h-[100px]" alt="QuizzAI logo">
                             <div>
 
                                 <h1 class="text-xl font-bold ml-2 ">QuizzAI</h1>
@@ -382,7 +425,7 @@
 
 
                         </div>
-                        <div p-4 class="w-full flex gap-2 h-auto px-4 max-sm:px-0 ">
+                        <div class="w-full flex gap-2 h-auto px-4 max-sm:px-0 ">
                             <div class="w-[100px] justify-center flex items-center h-[25px] bg-black rounded-2xl">
                                 <h1 class="text-white text-xs font-['Media Sans SemiCondensed']">Firebase</h1>
                             </div>
@@ -390,14 +433,18 @@
                                 <h1 class="text-white text-xs font-['Media Sans SemiCondensed']">FastApi</h1>
                             </div>
                         </div>
-                        <div
-                            class="ml-4 w-[120px] mt-4 h-[50px] overflow-hidden flex rounded-xl bg-black justify-center items-center">
-                            <a href="https://github.com/ayushgatla/QuizzAi" target="_blank"
-                                class="overflow-hidden flex rounded-xl bg-black justify-center items-center">
-                                <img class="" src="icons/github.png" class="rounded-xl "
-                                    style="width: 100px; height: 40px;" alt="">
+                        <div class="ml-4 mt-4 flex items-center gap-3">
+                            <a href="https://github.com/ayushgatla/QuizzAi" target="_blank" rel="noopener noreferrer"
+                                class="w-[120px] h-[50px] overflow-hidden flex rounded-xl bg-black justify-center items-center hover:opacity-85 transition-opacity">
+                                <img src="icons/github.png" class="rounded-xl"
+                                    style="width: 100px; height: 40px;" alt="GitHub">
                             </a>
-
+                            <a href="https://lustrous-marigold-57ed9f.netlify.app/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="h-[50px] px-5 flex items-center justify-center gap-2 rounded-xl bg-black text-white text-sm font-['Media Sans SemiCondensed'] tracking-wide hover:opacity-85 transition-opacity">
+                                <span>Visit</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -536,9 +583,7 @@
     const body = document.querySelector('body');
     const flower = document.querySelector('#flower');
     const flower2 = document.querySelector('#flower2');
-    const moon = document.querySelector('#moon');
     const container = document.querySelector('#container');
-    const bgImage = document.querySelector('#moon');
     const white = document.querySelector('#white');
     const logo = document.querySelector('#logo');
     const insta_black = document.querySelector('#insta_black');
@@ -558,19 +603,234 @@
     const white_infi = document.querySelector('#white_infi');
 
     let curr = 0;
-    container.addEventListener('mousemove', (e) => {
-        const xPos = e.clientX;
-        const yPos = e.clientY;
 
-        const moveX = (xPos - container.offsetWidth / 2) * -0.05;
-        const moveY = (yPos - container.offsetHeight / 2) * -0.05;
+    (function initHeroField() {
+        const cv = document.getElementById('hero-field');
+        if (!container || !cv || typeof cv.getContext !== 'function') return;
+        const ctx = cv.getContext('2d');
+        if (!ctx || typeof Path2D === 'undefined') return;
 
-        bgImage.style.transform = `translate(${moveX}px, ${moveY}px)`;
-    });
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let reduce = motion.matches;
+        let dpr = 1, W = 0, H = 0;
+        let raf = 0, last = 0, t = 0, staticDirty = true;
+        const bounds = container.getBoundingClientRect();
+        let onScreen = bounds.bottom > 0 && bounds.top < window.innerHeight;
+        const m = { x: -1e4, y: -1e4, sx: -1e4, sy: -1e4, on: 0, inside: false };
 
-    container.addEventListener('mouseleave', () => {
-        bgImage.style.transform = 'translate(0, 0)';
-    });
+        function rng(a) {
+            return function () {
+                a |= 0;
+                a = (a + 0x6D2B79F5) | 0;
+                let v = Math.imul(a ^ (a >>> 15), 1 | a);
+                v = (v + Math.imul(v ^ (v >>> 7), 61 | v)) ^ v;
+                return ((v ^ (v >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        const r = rng(4242);
+        const N = 2600;
+        const P = {
+            x: new Float32Array(N),
+            y: new Float32Array(N),
+            ph: new Float32Array(N),
+            vx: new Float32Array(N),
+            vy: new Float32Array(N),
+            sz: new Float32Array(N),
+            bright: new Uint8Array(N)
+        };
+        for (let i = 0; i < N; i++) {
+            P.x[i] = r();
+            P.y[i] = r();
+            P.ph[i] = r() * 6.283;
+            P.vx[i] = 0.006 + r() * 0.012;
+            P.vy[i] = (r() - 0.5) * 0.004;
+            P.sz[i] = 0.9 + r() * 0.85;
+            P.bright[i] = r() < 0.35 ? 1 : 0;
+        }
+
+        function canRender() {
+            return container.isConnected && W > 0 && H > 0 && onScreen && !document.hidden;
+        }
+
+        function stop() {
+            if (raf) cancelAnimationFrame(raf);
+            raf = 0;
+            last = 0;
+        }
+
+        function synchronize() {
+            if (!canRender()) {
+                stop();
+                return;
+            }
+            if (reduce) {
+                stop();
+                if (staticDirty) {
+                    draw(0);
+                    staticDirty = false;
+                }
+                return;
+            }
+            if (!raf) {
+                last = performance.now();
+                raf = requestAnimationFrame(frame);
+            }
+        }
+
+        function size() {
+            const b = container.getBoundingClientRect();
+            const nextDpr = Math.min(2, window.devicePixelRatio || 1);
+            if (W === b.width && H === b.height && dpr === nextDpr) return;
+            W = b.width;
+            H = b.height;
+            dpr = nextDpr;
+            cv.width = Math.round(W * dpr);
+            cv.height = Math.round(H * dpr);
+            m.inside = false;
+            m.on = 0;
+            m.sx = -1e4;
+            m.sy = -1e4;
+            staticDirty = true;
+            synchronize();
+        }
+
+        function frame(now) {
+            raf = 0;
+            if (!canRender() || reduce) {
+                stop();
+                return;
+            }
+            const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+            last = now;
+            t += dt;
+            draw(dt);
+            raf = requestAnimationFrame(frame);
+        }
+
+        function draw(dt) {
+            const dotScale = Math.max(0.75, Math.min(1.1, W / 1280));
+
+            m.on += ((m.inside ? 1 : 0) - m.on) * Math.min(1, dt * 4);
+            if (m.inside) {
+                if (m.sx < -1e3) {
+                    m.sx = m.x;
+                    m.sy = m.y;
+                }
+                const k = Math.min(1, dt * 7);
+                m.sx += (m.x - m.sx) * k;
+                m.sy += (m.y - m.sy) * k;
+            }
+
+            const lens = reduce ? 0 : m.on;
+            const R = Math.min(W, H) * 0.24;
+            const R2 = R * R;
+            const reach = R2 * 3.2;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+
+            const soft = new Path2D();
+            const crisp = new Path2D();
+            const glow = [new Path2D(), new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+
+            for (let i = 0; i < N; i++) {
+                if (!reduce) {
+                    P.x[i] += P.vx[i] * dt;
+                    P.y[i] += P.vy[i] * dt;
+                    if (P.x[i] > 1.03) P.x[i] -= 1.06;
+                    if (P.y[i] > 1.03) P.y[i] -= 1.06;
+                    if (P.y[i] < -0.03) P.y[i] += 1.06;
+                }
+
+                let px = P.x[i] * W;
+                let py = P.y[i] * H + Math.sin(t * 0.7 + P.ph[i] + P.x[i] * 5) * 14 * dotScale;
+                let layer = P.bright[i] ? crisp : soft;
+                let rad = P.sz[i] * dotScale;
+
+                let f = 0;
+                if (lens > 0.01) {
+                    const ex = px - m.sx;
+                    const ey = py - m.sy;
+                    const e2 = ex * ex + ey * ey;
+                    if (e2 < reach) {
+                        f = Math.exp(-e2 / R2) * lens;
+                        const dist = Math.sqrt(e2) || 1;
+                        const push = f * 24 * dotScale;
+                        px += (ex / dist) * push;
+                        py += (ey / dist) * push;
+                    }
+                }
+
+                if (f > 0.06) {
+                    const gi = Math.min(4, Math.floor(((f - 0.06) / 0.94) * 5));
+                    layer = glow[gi];
+                    rad += f * 0.5 * dotScale;
+                }
+
+                layer.moveTo(px + rad, py);
+                layer.arc(px, py, rad, 0, 6.2832);
+            }
+
+            const isDark = document.documentElement.classList.contains('dark');
+            ctx.fillStyle = isDark ? '#66A6D4' : '#3B82F6';
+            ctx.globalAlpha = isDark ? 0.38 : 0.32;
+            ctx.fill(soft);
+            ctx.globalAlpha = isDark ? 0.72 : 0.65;
+            ctx.fill(crisp);
+
+            const steps = isDark
+                ? ['#6FAAD6', '#82B8DF', '#95C5E7', '#A7D1EE', '#B8DCF4']
+                : ['#2563EB', '#1D4ED8', '#4F46E5', '#6366F1', '#0284C7'];
+            const alphas = isDark
+                ? [0.55, 0.62, 0.68, 0.74, 0.85]
+                : [0.5, 0.6, 0.7, 0.8, 0.9];
+
+            for (let gk = 0; gk < 5; gk++) {
+                ctx.globalAlpha = alphas[gk];
+                ctx.fillStyle = steps[gk];
+                ctx.fill(glow[gk]);
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        container.addEventListener('pointermove', (e) => {
+            if (reduce) return;
+            const b = cv.getBoundingClientRect();
+            m.x = e.clientX - b.left;
+            m.y = e.clientY - b.top;
+            m.inside = true;
+        }, { passive: true });
+
+        container.addEventListener('pointerleave', () => {
+            m.inside = false;
+        });
+
+        new ResizeObserver(size).observe(container);
+        new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.target === container) onScreen = entry.isIntersecting;
+            });
+            synchronize();
+        }).observe(container);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) m.inside = false;
+            synchronize();
+        });
+
+        motion.addEventListener('change', () => {
+            stop();
+            reduce = motion.matches;
+            m.inside = false;
+            m.on = 0;
+            if (reduce) t = 0;
+            staticDirty = true;
+            synchronize();
+        });
+
+        size();
+    })();
     box1.addEventListener('click', () => {
         document.documentElement.classList.remove('dark');
         flower.classList.remove('hidden');
